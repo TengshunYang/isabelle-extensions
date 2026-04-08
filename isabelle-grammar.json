@@ -1,0 +1,57 @@
+{
+  "name": "Isabelle",
+  "scopeName": "source.isabelle",
+  "fileTypes": ["thy"],
+  "uuid": "bb43fc6f-e1ea-22f7-c8b5-48cb112g2f7f",
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#strings" },
+    { "include": "#cartouche" },
+    { "include": "#keywords1" },
+    { "include": "#keywords2" },
+    { "include": "#keywords3" },
+    { "include": "#operators" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.block.isabelle",
+          "begin": "\\(\\*",
+          "end": "\\*\\)",
+          "patterns": [{ "include": "#comments" }]
+        }
+      ]
+    },
+    "strings": {
+      "name": "string.quoted.double.isabelle",
+      "begin": "\"",
+      "end": "\"",
+      "patterns": [
+        { "name": "constant.character.escape.isabelle", "match": "\\\\." }
+      ]
+    },
+    "cartouche": {
+      "name": "string.other.cartouche.isabelle",
+      "begin": "\\\\<open>|‹",
+      "end": "\\\\<close>|›",
+      "patterns": [{ "include": "#cartouche" }]
+    },
+    "keywords1": {
+      "name": "keyword.control.isabelle",
+      "match": "\\b(theory|imports|begin|end|section|subsection|subsubsection|paragraph|text|text_raw|chapter|header|ML|ML_file|lemma|theorem|corollary|proposition|schematic_goal|definition|fun|function|primrec|inductive|inductive_set|coinductive|datatype|type_synonym|abbreviation|notation|no_notation|axiomatization|consts|typedecl|class|instantiation|instance|subclass|locale|sublocale|interpretation|global_interpretation|context|experiment)\\b"
+    },
+    "keywords2": {
+      "name": "keyword.other.proof.isabelle",
+      "match": "\\b(proof|qed|done|sorry|oops|by|apply|apply_end|rule|erule|drule|frule|intro|elim|simp|auto|blast|force|fastforce|arith|linarith|omega|presburger|decide|tauto|intuition|induct|induction|cases|case|next|assume|have|show|hence|thus|from|with|using|unfolding|subgoal|then|also|finally|moreover|ultimately|obtain|fix|let|define|guess|consider|suffices|note|presume|supply|prefer|defer|back|done|nitpick|quickcheck|sledgehammer|find_theorems|find_consts|value|eval|check|term|typ|prop|thm|prf|full_prf|print_theorems|print_locale|print_classes|print_statement)\\b"
+    },
+    "keywords3": {
+      "name": "keyword.other.minor.isabelle",
+      "match": "\\b(where|and|if|then|else|let|in|case|of|for|shows|fixes|assumes|obtains|when|is|rewrites|morphisms|rename_map_syntax|bundles|includes|unchecked|qualified|open)\\b"
+    },
+    "operators": {
+      "name": "keyword.operator.isabelle",
+      "match": "(⟹|⟶|⟵|⟷|∧|∨|¬|∀|∃|∄|λ|≡|≠|≤|≥|∈|∉|⊆|⊇|⊂|⊃|∪|∩|⊕|⊗|⊔|⊓|⊤|⊥|⋀|⋁|∑|∏|↦|⇒|⇐|⇔|\\|\\||==>|-->|<-->|/\\\\|\\\\\\\\|~|!!|\\?\\?|::|\\.\\.\\.|\\.\\.)"
+    }
+  }
+}
